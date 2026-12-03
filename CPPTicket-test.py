@@ -7,17 +7,15 @@ import platform
 import base64
 
 
+def _app_dir():
+    """冻结态取 exe 所在目录，开发态取脚本目录；避免依赖启动工作目录。"""
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
 def get_api_activate():
-    fake = "cp.allcpp.cn/activate.php"
-    try:
-        part_a = base64.b64decode("aHR0cA==").decode()
-        part_b = "://"
-        part_c = base64.b64decode("c2VyNDI1NDk5Mzg0OTc0LmNlc2hpMTIzMTIzLnBzeWlkYy5jb20=").decode()
-        part_d = "/activate.php"
-        real_url = part_a + part_b + part_c + part_d
-        return real_url
-    except:
-        return fake
+    # 服务端授权接口地址，请替换为你自己部署的服务器地址
+    return "https://your-server.example.com/activate.php"
 
 
 def get_api_core():
@@ -57,13 +55,13 @@ def activate(key, action='verify'):
 
 
 if __name__ == "__main__":
-    print("===== CPP 抢票程序 - 安全增强版 =====")
+    print("===== CPP 抢票程序 - 明文无混淆版 =====")
     print(f"设备 ID: {DEVICE_ID}")
 
     KEY = ""
-    KEY_FILE = ".active_key"
+    KEY_FILE = os.path.join(_app_dir(), ".active_key")
 
-    # 【新增】标记用户是否曾经激活过（用于判断是否允许试用）
+    # 标记用户是否曾经激活过（用于判断是否允许试用）
     was_previous_user = False
 
     # 1. 尝试读取本地密钥
@@ -100,15 +98,13 @@ if __name__ == "__main__":
     if not KEY:
         print("\n===== 需要激活 =====")
 
-        # 【核心逻辑修改】
         # 如果是老用户（之前有过激活记录，但现在过期或无效），直接跳过试用选项
         if was_previous_user:
             print_info("检测到您曾使用过激活码。体验结束后，请输入正式激活码继续使用。")
-            # 强制设为 'n'，不询问
             choice = 'n'
         else:
             # 全新用户，询问是否试用
-            choice = input("是否申请 24 小时免费体验？(y/n): ").strip().lower()
+            choice = input("是否申请 30 天免费体验？(y/n): ").strip().lower()
 
         if choice == 'y':
             print_info("正在向服务器申请临时授权...")
