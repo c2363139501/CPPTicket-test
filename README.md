@@ -11,8 +11,8 @@
 ![Release](https://img.shields.io/badge/Release-2.0%20重磅进化-ff4757?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge)
 ![Stage](https://img.shields.io/badge/Stage-Alpha-orange?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/c2363139501/CPPTicket-test?style=for-the-badge)
-![License](https://img.shields.io/github/license/c2363139501/CPPTicket-test?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/c2363139501/CppCloudTicket?style=for-the-badge)
+![License](https://img.shields.io/github/license/c2363139501/CppCloudTicket?style=for-the-badge)
 
 <br/>
 
